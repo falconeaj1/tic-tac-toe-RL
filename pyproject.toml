@@ -1,0 +1,27 @@
+[project]
+name = "datadrivendynamicscontrol"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "control>=0.10.2",
+    "gymnasium>=1.2.2",
+    "nbconvert[webpdf]>=7.16.6",
+    "numpy>=2.3.3",
+    "pandas>=2.3.2",
+    "pygame>=2.6.1",
+    "pygments>=2.19.2",
+    "pyppeteer>=2.0.0",
+    "scipy>=1.16.2",
+    "slycot>=0.6.0",
+    "sympy>=1.14.0",
+    "torch>=2.9.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.4.2",
+    "ruff>=0.4.0",
+    "ipykernel>=6.29",
+]
