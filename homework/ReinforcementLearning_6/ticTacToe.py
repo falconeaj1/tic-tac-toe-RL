@@ -21,7 +21,7 @@ class GameMode(Enum):
 class PlayerKind(Enum):
     HUMAN = "human"
     RANDOM_AI = "rand"
-    SMART_AI = "smart"   # RL or other later
+    SMART_AI = "smart"
 
     def __str__(self) -> str:
         return self.value
