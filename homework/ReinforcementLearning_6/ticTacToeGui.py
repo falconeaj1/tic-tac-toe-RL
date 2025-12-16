@@ -247,46 +247,48 @@ class TicTacToeGame:
         # Smart vs Random: both AI
         if self.mode == Mode.SMART_VS_RANDOM:
             ai_symbol = self.current_symbol
+            use_smart = ai_symbol == self.smart_symbol
+        else:
+            # Human vs AI modes: only move when it's the AI's turn
+            if self.current_symbol == self.human_symbol:
+                return
+            ai_symbol = self.current_symbol
+            use_smart = self.mode == Mode.HUMAN_VS_SMART
 
-            if ai_symbol == self.smart_symbol:
-                # smart side moves
-                if self.smart_symbol == 1:
-                    agent = self.agent_x
-                else:
-                    agent = self.agent_o
-
-                if agent is not None and board_to_state_key(self.board) in agent.q:
-                    state_key = board_to_state_key(self.board)
-                    q_sa = agent.q[state_key]
-                    legal = [
-                        (r, c)
-                        for r in range(3)
-                        for c in range(3)
-                        if self.board[r, c] == 0
-                    ]
-                    if not legal:
-                        return
-                    best_val = max(q_sa.get(a, 0.0) for a in legal)
-                    best_actions = [a for a in legal if q_sa.get(a, 0.0) == best_val]
-                    row, col = best_actions[0]
-                else:
-                    # fallback to random if no Q for this state
-                    empties = np.argwhere(self.board == 0)
-                    if empties.size == 0:
-                        return
-                    r, c = empties[np.random.randint(len(empties))]
-                    row, col = int(r), int(c)
+        if use_smart:
+            agent = self.agent_x if ai_symbol == 1 else self.agent_o
+            if agent is not None and board_to_state_key(self.board) in agent.q:
+                state_key = board_to_state_key(self.board)
+                q_sa = agent.q[state_key]
+                legal = [
+                    (r, c)
+                    for r in range(3)
+                    for c in range(3)
+                    if self.board[r, c] == 0
+                ]
+                if not legal:
+                    return
+                best_val = max(q_sa.get(a, 0.0) for a in legal)
+                best_actions = [a for a in legal if q_sa.get(a, 0.0) == best_val]
+                row, col = best_actions[0]
             else:
-                # random side moves
+                # fallback to random if no Q for this state
                 empties = np.argwhere(self.board == 0)
                 if empties.size == 0:
                     return
                 r, c = empties[np.random.randint(len(empties))]
                 row, col = int(r), int(c)
+        else:
+            # random side moves
+            empties = np.argwhere(self.board == 0)
+            if empties.size == 0:
+                return
+            r, c = empties[np.random.randint(len(empties))]
+            row, col = int(r), int(c)
 
-            self.board[row, col] = self.current_symbol
-            self._after_move()
-            return
+        self.board[row, col] = self.current_symbol
+        self._after_move()
+        return
 
 
     # ---------- Drawing ----------
